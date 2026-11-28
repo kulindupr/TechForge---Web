@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet-async'
 
-const SITE_URL = 'https://www.techforgelk.com'
+const SITE_URL = 'https://aelintechnologies.tech'
 
 export default function SEO({ title, description, path = '/' }) {
   const url = `${SITE_URL}${path}`

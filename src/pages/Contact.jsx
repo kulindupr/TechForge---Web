@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowLeft, Phone, Mail } from 'lucide-react'
 import SEO from '../components/SEO'
 import Reveal from '../components/Reveal'
-import heroBg from '../assets/hero-bg.webp'
+import heroBg from '../assets/contact-hero-bg.webp'
 
 const WhatsappIcon = (props) => (
   <svg viewBox="0 0 24 24" fill="currentColor" {...props}>

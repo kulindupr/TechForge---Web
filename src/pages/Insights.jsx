@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
 import Reveal from '../components/Reveal'
 import { ArrowLeft } from 'lucide-react'
-import heroBg from '../assets/hero-bg.webp'
+import heroBg from '../assets/insights-hero-bg.webp'
 
 export default function Insights() {
   return (

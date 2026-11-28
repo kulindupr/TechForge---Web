@@ -3,7 +3,7 @@ import SEO from '../components/SEO'
 import Reveal from '../components/Reveal'
 import IconCard from '../components/IconCard'
 import CTA from '../components/CTA'
-import heroBg from '../assets/hero-bg.webp'
+import heroBg from '../assets/innovation-hero-bg.webp'
 import { ArrowLeft, Bot, Layers, FlaskConical } from 'lucide-react'
 
 const FOCUS_AREAS = [

@@ -28,7 +28,7 @@ export default function Terms() {
         <section>
           <h2 className="font-brand text-lg text-[#f1efe9]">Scope</h2>
           <p className="mt-2">
-            These terms cover use of this website only (techforgelk.com). They do not
+            These terms cover use of this website only (aelintechnologies.tech). They do not
             cover the terms of any software development, research-support or consulting
             engagement — those are agreed separately, in writing, before work begins on a
             specific project.

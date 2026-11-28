@@ -4,7 +4,7 @@ import Reveal from '../components/Reveal'
 import IconCard from '../components/IconCard'
 import ProcessSteps from '../components/ProcessSteps'
 import CTA from '../components/CTA'
-import heroBg from '../assets/hero-bg.webp'
+import heroBg from '../assets/research-hero-bg.webp'
 import {
   ArrowLeft,
   Compass,

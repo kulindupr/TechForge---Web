@@ -4,7 +4,7 @@ import SEO from '../components/SEO'
 import Reveal from '../components/Reveal'
 import Testimonials from '../components/Testimonials'
 import CTA from '../components/CTA'
-import heroBg from '../assets/hero-bg.webp'
+import heroBg from '../assets/projects-hero-bg.webp'
 import { PROJECTS } from '../data/projects'
 
 export default function Projects() {
