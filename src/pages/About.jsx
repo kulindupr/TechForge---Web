@@ -116,7 +116,7 @@ export default function About() {
                 decoding="async"
                 width="96"
                 height="96"
-                className="h-24 w-24 flex-shrink-0 rounded-full object-cover grayscale"
+                className="h-24 w-24 flex-shrink-0 rounded-full object-cover"
               />
               <div className="flex-1 text-center md:text-left">
                 <div className="flex items-center justify-center gap-2 md:justify-start">
