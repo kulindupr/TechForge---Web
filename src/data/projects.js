@@ -6,8 +6,8 @@ export const PROJECTS = [
     stack: 'ASP.NET Core, SQL Server, JavaScript',
   },
   {
-    title: 'Milan',
-    subtitle: 'POS system for Food City',
+    title: 'SAHAN Mills POS',
+    subtitle: 'POS system for SAHAN Mills',
     desc: 'Point-of-sale system for retail operations with billing, inventory management and real-time reporting.',
     stack: 'React.js, Node.js, MongoDB',
   },

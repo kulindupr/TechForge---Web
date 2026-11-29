@@ -15,8 +15,8 @@ const testimonials = [
   {
     quote:
       "I was worried a new system would slow my staff down, but it was the opposite — billing is faster now and I can finally see what's selling without counting stock by hand every night. Aelin Technologies made it simple for people like us who aren't 'tech people'.",
-    name: 'Milan Sathsara',
-    role: 'Owner, Milan POS (Food City)',
+    name: 'Sahan Tharushika',
+    role: 'Owner, SAHAN Mills POS',
     photo: milanPhoto,
   },
   {
