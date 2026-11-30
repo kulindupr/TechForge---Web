@@ -1,0 +1,21 @@
+# Aelin Technologies
+
+> Aelin Technologies is a Sri Lankan technology and professional services company delivering custom software, business systems, and academic & research solutions.
+
+Aelin Technologies ("Aelin Tech") builds custom software, web platforms, and management/ERP systems for businesses, with experience spanning healthcare (EMR, POS, CRM, inventory), retail/POS systems, and content management platforms. Founded by Kulindu, who has hands-on senior-developer experience building production healthcare ERP systems prior to founding Aelin.
+
+- Website: https://www.aelintechnologies.tech/
+- Email: aelintech@gmail.com
+- Call: +94 71 771 7554
+- WhatsApp: +94 78 250 0075
+- Location: Sri Lanka
+
+## Services
+- [Digital Solutions](https://www.aelintechnologies.tech/digital): custom software, web applications, business management systems
+- [Research](https://www.aelintechnologies.tech/research): academic and research project support
+- [Innovation](https://www.aelintechnologies.tech/innovation)
+
+## Pages
+- [About](https://www.aelintechnologies.tech/about)
+- [Projects](https://www.aelintechnologies.tech/projects)
+- [Contact](https://www.aelintechnologies.tech/contact)
