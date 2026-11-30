@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aelintechnologies.tech/sitemap.xml
+Sitemap: https://www.aelintechnologies.tech/sitemap.xml

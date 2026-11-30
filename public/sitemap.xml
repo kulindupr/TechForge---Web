@@ -1,52 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://aelintechnologies.tech/</loc>
+    <loc>https://www.aelintechnologies.tech/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://aelintechnologies.tech/digital</loc>
+    <loc>https://www.aelintechnologies.tech/digital</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aelintechnologies.tech/research</loc>
+    <loc>https://www.aelintechnologies.tech/research</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aelintechnologies.tech/innovation</loc>
+    <loc>https://www.aelintechnologies.tech/innovation</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://aelintechnologies.tech/about</loc>
+    <loc>https://www.aelintechnologies.tech/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://aelintechnologies.tech/projects</loc>
+    <loc>https://www.aelintechnologies.tech/projects</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://aelintechnologies.tech/contact</loc>
+    <loc>https://www.aelintechnologies.tech/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://aelintechnologies.tech/insights</loc>
+    <loc>https://www.aelintechnologies.tech/insights</loc>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://aelintechnologies.tech/privacy</loc>
+    <loc>https://www.aelintechnologies.tech/privacy</loc>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://aelintechnologies.tech/terms</loc>
+    <loc>https://www.aelintechnologies.tech/terms</loc>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
