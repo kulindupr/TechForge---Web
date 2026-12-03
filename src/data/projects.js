@@ -1,5 +1,12 @@
 export const PROJECTS = [
   {
+    title: 'Aelin LMS',
+    subtitle: 'Multi-tenant Learning Management System',
+    desc: 'Configurable LMS SaaS for schools, academies and corporate training — courses, enrollments, assessments, assignments, certificates and tenant-level RBAC.',
+    stack: 'React, TypeScript, NestJS, Supabase',
+    demo: 'https://aelin-lms-kulinduprs-projects.vercel.app',
+  },
+  {
     title: 'Aelin Gym Manager',
     subtitle: 'Multi-tenant gym management platform',
     desc: 'Offline-first gym management platform covering members, memberships, attendance, payments and staff, built with Supabase row-level security for multi-tenant isolation.',
