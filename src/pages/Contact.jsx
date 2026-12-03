@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowLeft, Phone, Mail } from 'lucide-react'
+import { ArrowLeft, Phone, Mail, MapPin } from 'lucide-react'
 import SEO from '../components/SEO'
 import Reveal from '../components/Reveal'
 import heroBg from '../assets/contact-hero-bg.webp'
@@ -21,17 +21,24 @@ const CHANNELS = [
   },
   {
     label: 'Phone',
-    value: '+94 78 250 0075',
-    href: 'tel:+94782500075',
+    value: '+94 71 771 7554',
+    href: 'tel:+94717717554',
     Icon: Phone,
     accent: 'border border-white/18 text-[#f1efe9]',
   },
   {
     label: 'Email',
-    value: 'techforgesrilanka@gmail.com',
-    href: 'mailto:techforgesrilanka@gmail.com',
+    value: 'aelintech@gmail.com',
+    href: 'mailto:aelintech@gmail.com',
     Icon: Mail,
     accent: 'bg-[#FFC300] text-[#090a0c]',
+  },
+  {
+    label: 'Location',
+    value: 'Matara, Sri Lanka',
+    href: 'https://maps.google.com/?q=Matara,Sri Lanka',
+    Icon: MapPin,
+    accent: 'border border-white/18 text-[#f1efe9]',
   },
 ]
 
@@ -81,7 +88,7 @@ export default function Contact() {
           </div>
         </Reveal>
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-3">
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {CHANNELS.map(({ label, value, href, Icon, accent }, i) => (
             <Reveal key={label} delay={i * 80}>
               <a
@@ -104,7 +111,7 @@ export default function Contact() {
 
         <Reveal delay={200}>
           <p className="mt-10 pb-20 text-sm text-[#a3a5aa]">
-            We're a Sri Lanka-based team working with clients across all three divisions —
+            We're a Matara, Sri Lanka-based team working with clients across all three divisions —
             Aelin Research, Aelin Digital and Aelin Innovation.
           </p>
         </Reveal>
