@@ -1,5 +1,12 @@
 export const PROJECTS = [
   {
+    title: 'Aelin Gym Manager',
+    subtitle: 'Multi-tenant gym management platform',
+    desc: 'Offline-first gym management platform covering members, memberships, attendance, payments and staff, built with Supabase row-level security for multi-tenant isolation.',
+    stack: 'React, TypeScript, Supabase, PowerSync',
+    demo: 'https://aelin-gym-manager.vercel.app',
+  },
+  {
     title: 'Leonara',
     subtitle: 'E-commerce platform',
     desc: 'Customized e-commerce platform with role-based access, product management, order handling and sales reporting.',

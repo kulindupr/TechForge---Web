@@ -77,6 +77,16 @@ export default function Projects() {
                   </div>
                   <p className="mt-4 text-sm leading-relaxed text-[#a3a5aa]">{p.desc}</p>
                   <p className="mt-4 text-xs text-[#777b83]">{p.stack}</p>
+                  {p.demo && (
+                    <a
+                      href={p.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#FFC300] transition hover:gap-2.5"
+                    >
+                      View live demo <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
                 </div>
               </Reveal>
             ))}
