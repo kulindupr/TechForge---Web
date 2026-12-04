@@ -1,5 +1,12 @@
 export const PROJECTS = [
   {
+    title: 'Aelin Solo Teacher LMS',
+    subtitle: 'Lightweight LMS for independent teachers',
+    desc: 'LMS SaaS for private tutors, lecturers and course creators — one teacher per workspace, with courses, lessons, quizzes, assignments, grading and certificates.',
+    stack: 'React, TypeScript, NestJS, Supabase',
+    demo: 'https://aelin-solo-teacher-lms-kulinduprs-projects.vercel.app',
+  },
+  {
     title: 'Aelin Order Manager',
     subtitle: 'Multi-tenant order & sales management SaaS',
     desc: 'Order management platform for small businesses — orders, products, customers, inventory, payments and reporting, built multi-tenant for Sri Lankan retail and social-media sellers.',
