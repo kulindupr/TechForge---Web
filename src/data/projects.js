@@ -1,5 +1,12 @@
 export const PROJECTS = [
   {
+    title: 'Aelin Order Manager',
+    subtitle: 'Multi-tenant order & sales management SaaS',
+    desc: 'Order management platform for small businesses — orders, products, customers, inventory, payments and reporting, built multi-tenant for Sri Lankan retail and social-media sellers.',
+    stack: 'React, TypeScript, NestJS, Supabase',
+    demo: 'https://aelin-order-manager-kulinduprs-projects.vercel.app',
+  },
+  {
     title: 'Aelin LMS',
     subtitle: 'Multi-tenant Learning Management System',
     desc: 'Configurable LMS SaaS for schools, academies and corporate training — courses, enrollments, assessments, assignments, certificates and tenant-level RBAC.',
