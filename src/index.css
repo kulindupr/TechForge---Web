@@ -112,10 +112,11 @@ button[class*="bg-[#FFC300]"]:active {
     0 2px 4px rgba(0, 0, 0, 0.25);
 }
 
-/* Snow accumulation: granular piled-snow texture (clustered soft lumps,
-   contact shadow, translucent icicle drips) on prominent buttons and two
-   selected horizontal dividers. Static SVG, so it costs one paint, never
-   a per-frame cost, and is identical on every reload (deterministic). */
+/* Snow accumulation on buttons: shaped to the pill's own rounded ends,
+   not a generic strip. ::before carries the left end-cap (snow curling
+   down over the rounded corner) plus a repeating flat middle strip;
+   ::after mirrors the same cap image for the right end via scaleX(-1).
+   Static SVG — one paint, never a per-frame cost, identical every load. */
 a[class~="bg-[#FFC300]"],
 button[class~="bg-[#FFC300]"],
 .btn-outline {
@@ -128,16 +129,36 @@ button[class~="bg-[#FFC300]"]::before,
 .btn-outline::before {
   content: '';
   position: absolute;
-  top: -16px;
-  left: -6px;
-  right: -6px;
-  height: 42px;
+  top: -15px;
+  left: -5px;
+  right: -5px;
+  height: 38px;
   pointer-events: none;
   z-index: 11;
-  background-repeat: repeat-x;
+  background-repeat: no-repeat, repeat-x;
+  background-position: left top, 24px 2px;
+  background-size: 30px 38px, 56px 20px;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 38'%3E%3Cdefs%3E%3Cfilter id='f' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='0.7'/%3E%3C/filter%3E%3ClinearGradient id='i' x1='0' y1='0' x2='1' y2='0.6'%3E%3Cstop offset='0' stop-color='white'/%3E%3Cstop offset='1' stop-color='%23cfe3f2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='15' cy='20' rx='13' ry='9' fill='black' opacity='0.22'/%3E%3Cg filter='url(%23f)' fill='white'%3E%3Ccircle cx='25' cy='10' r='7'/%3E%3Ccircle cx='16' cy='9' r='6.5'/%3E%3Ccircle cx='9' cy='12' r='5.5'/%3E%3Ccircle cx='4' cy='17' r='5'/%3E%3Ccircle cx='1' cy='23' r='4.5'/%3E%3Ccircle cx='2' cy='29' r='4'/%3E%3Ccircle cx='6' cy='33' r='3'/%3E%3C/g%3E%3Cpath d='M5,26 Q8,32 6,38 Q3,33 3,26 Z' fill='url(%23i)' opacity='0.85'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 20'%3E%3Cdefs%3E%3Cfilter id='f' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='0.6'/%3E%3C/filter%3E%3ClinearGradient id='i' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='white'/%3E%3Cstop offset='1' stop-color='%23cfe3f2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg filter='url(%23f)' fill='white'%3E%3Ccircle cx='3' cy='12' r='5'/%3E%3Ccircle cx='14' cy='8' r='6.5'/%3E%3Ccircle cx='27' cy='12' r='5.5'/%3E%3Ccircle cx='39' cy='8' r='6.5'/%3E%3Ccircle cx='51' cy='12' r='5'/%3E%3C/g%3E%3Cpath d='M26,11 Q28,17 27,20 Q25,18 24,11 Z' fill='url(%23i)' opacity='0.8'/%3E%3C/svg%3E");
+}
+
+a[class~="bg-[#FFC300]"]::after,
+button[class~="bg-[#FFC300]"]::after,
+.btn-outline::after {
+  content: '';
+  position: absolute;
+  top: -15px;
+  right: -5px;
+  width: 30px;
+  height: 38px;
+  pointer-events: none;
+  z-index: 11;
+  transform: scaleX(-1);
+  background-repeat: no-repeat;
   background-position: left top;
-  background-size: 140px 42px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 42'%3E%3Cdefs%3E%3CradialGradient id='s' cx='0.5' cy='0.5' r='0.5'%3E%3Cstop offset='0' stop-color='black' stop-opacity='0.35'/%3E%3Cstop offset='1' stop-color='black' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='i' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='white'/%3E%3Cstop offset='1' stop-color='%23cfe3f2'/%3E%3C/linearGradient%3E%3Cfilter id='f' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='0.7'/%3E%3C/filter%3E%3C/defs%3E%3Cellipse cx='70' cy='21' rx='66' ry='7' fill='url(%23s)'/%3E%3Cg filter='url(%23f)' fill='white'%3E%3Ccircle cx='2' cy='18' r='4'/%3E%3Ccircle cx='10' cy='15' r='5.5'/%3E%3Ccircle cx='21' cy='11' r='6.5'/%3E%3Ccircle cx='32' cy='15' r='5'/%3E%3Ccircle cx='41' cy='9' r='7'/%3E%3Ccircle cx='53' cy='14' r='5.5'/%3E%3Ccircle cx='63' cy='8' r='6.5'/%3E%3Ccircle cx='75' cy='13' r='6'/%3E%3Ccircle cx='87' cy='8' r='7'/%3E%3Ccircle cx='98' cy='14' r='5.5'/%3E%3Ccircle cx='109' cy='9' r='6.5'/%3E%3Ccircle cx='120' cy='14' r='5'/%3E%3Ccircle cx='131' cy='11' r='6'/%3E%3Ccircle cx='138' cy='17' r='4'/%3E%3C/g%3E%3Cpath d='M38,17 Q40,27 39,36 Q37,29 36,17 Z' fill='url(%23i)' opacity='0.85'/%3E%3Cpath d='M85,15 Q87,24 86,31 Q84,25 83,15 Z' fill='url(%23i)' opacity='0.85'/%3E%3C/svg%3E");
+  background-size: 30px 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 38'%3E%3Cdefs%3E%3Cfilter id='f' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='0.7'/%3E%3C/filter%3E%3ClinearGradient id='i' x1='0' y1='0' x2='1' y2='0.6'%3E%3Cstop offset='0' stop-color='white'/%3E%3Cstop offset='1' stop-color='%23cfe3f2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='15' cy='20' rx='13' ry='9' fill='black' opacity='0.22'/%3E%3Cg filter='url(%23f)' fill='white'%3E%3Ccircle cx='25' cy='10' r='7'/%3E%3Ccircle cx='16' cy='9' r='6.5'/%3E%3Ccircle cx='9' cy='12' r='5.5'/%3E%3Ccircle cx='4' cy='17' r='5'/%3E%3Ccircle cx='1' cy='23' r='4.5'/%3E%3Ccircle cx='2' cy='29' r='4'/%3E%3Ccircle cx='6' cy='33' r='3'/%3E%3C/g%3E%3Cpath d='M5,26 Q8,32 6,38 Q3,33 3,26 Z' fill='url(%23i)' opacity='0.85'/%3E%3C/svg%3E");
 }
 
 /* Divider snow: two deterministic variants, sparser than button caps, for
