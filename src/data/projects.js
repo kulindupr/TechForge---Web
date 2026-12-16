@@ -28,6 +28,13 @@ export const PROJECTS = [
     demo: 'https://aelin-gym-manager.vercel.app',
   },
   {
+    title: 'Christell Skin, Hair & Wellness Clinic',
+    subtitle: 'Clinic website for Sri Lanka\'s No. 1 skin, hair & wellness clinic',
+    desc: 'Marketing and booking site covering 40+ clinical treatments, specialist programs and in-house specialists across two Colombo locations, with consultation booking and an online shop.',
+    stack: 'Next.js, React, Tailwind CSS',
+    demo: 'https://christellweb.x365.io/',
+  },
+  {
     title: 'Leonara',
     subtitle: 'E-commerce platform',
     desc: 'Customized e-commerce platform with role-based access, product management, order handling and sales reporting.',
