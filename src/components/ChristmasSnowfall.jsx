@@ -21,15 +21,21 @@ function makeSprite(layer) {
   const sctx = sprite.getContext('2d')
   const cx = size / 2
   const cy = size / 2
-  if (layer.blur > 0) {
-    const gradient = sctx.createRadialGradient(cx, cy, 0, cx, cy, layer.maxR + pad)
-    gradient.addColorStop(0, 'rgba(255,255,255,1)')
-    gradient.addColorStop(Math.max(0, layer.maxR / (layer.maxR + pad)), 'rgba(255,255,255,1)')
-    gradient.addColorStop(1, 'rgba(255,255,255,0)')
-    sctx.fillStyle = gradient
-  } else {
-    sctx.fillStyle = '#ffffff'
-  }
+  const edge = Math.max(0, layer.maxR / (layer.maxR + pad))
+
+  // Offset the highlight toward the top-left to shade the flake like a lit
+  // sphere, giving it a 3D, volumetric look instead of a flat disc.
+  const hl = layer.maxR * 0.3
+  const gradient = sctx.createRadialGradient(
+    cx - hl, cy - hl, 0,
+    cx, cy, layer.maxR + pad,
+  )
+  gradient.addColorStop(0, 'rgba(255,255,255,1)')
+  gradient.addColorStop(0.45, 'rgba(255,255,255,0.95)')
+  gradient.addColorStop(edge * 0.75, 'rgba(216,226,240,0.8)')
+  gradient.addColorStop(edge, 'rgba(176,190,212,0.45)')
+  gradient.addColorStop(1, 'rgba(176,190,212,0)')
+  sctx.fillStyle = gradient
   sctx.beginPath()
   sctx.arc(cx, cy, layer.maxR + pad, 0, Math.PI * 2)
   sctx.fill()
