@@ -111,3 +111,59 @@ button[class*="bg-[#FFC300]"]:active {
     0 1px 0 rgba(0, 0, 0, 0.4),
     0 2px 4px rgba(0, 0, 0, 0.25);
 }
+
+/* Snow accumulation: granular piled-snow texture (clustered soft lumps,
+   contact shadow, translucent icicle drips) on prominent buttons and two
+   selected horizontal dividers. Static SVG, so it costs one paint, never
+   a per-frame cost, and is identical on every reload (deterministic). */
+a[class~="bg-[#FFC300]"],
+button[class~="bg-[#FFC300]"],
+.btn-outline {
+  position: relative;
+  overflow: visible;
+}
+
+a[class~="bg-[#FFC300]"]::before,
+button[class~="bg-[#FFC300]"]::before,
+.btn-outline::before {
+  content: '';
+  position: absolute;
+  top: -16px;
+  left: -6px;
+  right: -6px;
+  height: 42px;
+  pointer-events: none;
+  z-index: 11;
+  background-repeat: repeat-x;
+  background-position: left top;
+  background-size: 140px 42px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 42'%3E%3Cdefs%3E%3CradialGradient id='s' cx='0.5' cy='0.5' r='0.5'%3E%3Cstop offset='0' stop-color='black' stop-opacity='0.35'/%3E%3Cstop offset='1' stop-color='black' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='i' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='white'/%3E%3Cstop offset='1' stop-color='%23cfe3f2'/%3E%3C/linearGradient%3E%3Cfilter id='f' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='0.7'/%3E%3C/filter%3E%3C/defs%3E%3Cellipse cx='70' cy='21' rx='66' ry='7' fill='url(%23s)'/%3E%3Cg filter='url(%23f)' fill='white'%3E%3Ccircle cx='2' cy='18' r='4'/%3E%3Ccircle cx='10' cy='15' r='5.5'/%3E%3Ccircle cx='21' cy='11' r='6.5'/%3E%3Ccircle cx='32' cy='15' r='5'/%3E%3Ccircle cx='41' cy='9' r='7'/%3E%3Ccircle cx='53' cy='14' r='5.5'/%3E%3Ccircle cx='63' cy='8' r='6.5'/%3E%3Ccircle cx='75' cy='13' r='6'/%3E%3Ccircle cx='87' cy='8' r='7'/%3E%3Ccircle cx='98' cy='14' r='5.5'/%3E%3Ccircle cx='109' cy='9' r='6.5'/%3E%3Ccircle cx='120' cy='14' r='5'/%3E%3Ccircle cx='131' cy='11' r='6'/%3E%3Ccircle cx='138' cy='17' r='4'/%3E%3C/g%3E%3Cpath d='M38,17 Q40,27 39,36 Q37,29 36,17 Z' fill='url(%23i)' opacity='0.85'/%3E%3Cpath d='M85,15 Q87,24 86,31 Q84,25 83,15 Z' fill='url(%23i)' opacity='0.85'/%3E%3C/svg%3E");
+}
+
+/* Divider snow: two deterministic variants, sparser than button caps, for
+   selected horizontal section borders — not applied to every border-t. */
+.snow-line-a,
+.snow-line-b {
+  position: relative;
+}
+.snow-line-a::before,
+.snow-line-b::before {
+  content: '';
+  position: absolute;
+  top: -18px;
+  left: 0;
+  right: 0;
+  height: 24px;
+  pointer-events: none;
+  z-index: 1;
+  background-repeat: repeat-x;
+  background-position: left top;
+}
+.snow-line-a::before {
+  background-size: 180px 24px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 24'%3E%3Cdefs%3E%3Cfilter id='f' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='0.6'/%3E%3C/filter%3E%3ClinearGradient id='i' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='white'/%3E%3Cstop offset='1' stop-color='%23cfe3f2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg filter='url(%23f)' fill='white' opacity='0.9'%3E%3Ccircle cx='24' cy='13' r='2.5'/%3E%3Ccircle cx='30' cy='10' r='3.5'/%3E%3Ccircle cx='37' cy='13' r='2.5'/%3E%3Ccircle cx='96' cy='12' r='2.5'/%3E%3Ccircle cx='103' cy='9' r='3.5'/%3E%3Ccircle cx='110' cy='13' r='3'/%3E%3Ccircle cx='150' cy='13' r='2'/%3E%3Ccircle cx='156' cy='11' r='2.5'/%3E%3C/g%3E%3Cpath d='M31,12 Q33,18 32,24 Q30,19 29,12 Z' fill='url(%23i)' opacity='0.8'/%3E%3C/svg%3E");
+}
+.snow-line-b::before {
+  background-size: 180px 24px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 24'%3E%3Cdefs%3E%3Cfilter id='f' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='0.6'/%3E%3C/filter%3E%3ClinearGradient id='i' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='white'/%3E%3Cstop offset='1' stop-color='%23cfe3f2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg filter='url(%23f)' fill='white' opacity='0.9'%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Ccircle cx='18' cy='9' r='3'/%3E%3Ccircle cx='60' cy='13' r='2.5'/%3E%3Ccircle cx='67' cy='10' r='3.5'/%3E%3Ccircle cx='74' cy='13' r='2.5'/%3E%3Ccircle cx='140' cy='12' r='2.5'/%3E%3Ccircle cx='147' cy='9' r='3.5'/%3E%3Ccircle cx='154' cy='13' r='2.5'/%3E%3C/g%3E%3Cpath d='M67,12 Q69,17 68,22 Q66,18 65,12 Z' fill='url(%23i)' opacity='0.8'/%3E%3Cpath d='M147,11 Q149,15 148,19 Q146,16 145,11 Z' fill='url(%23i)' opacity='0.75'/%3E%3C/svg%3E");
+}
