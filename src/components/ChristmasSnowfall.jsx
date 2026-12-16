@@ -1,28 +1,52 @@
 import { useEffect, useRef } from 'react'
 
 const LAYERS = [
-  { count: 0.00009, minR: 0.6, maxR: 1.3, minSpeed: 10, maxSpeed: 22, blur: 0, opacity: [0.25, 0.5] },
-  { count: 0.00007, minR: 1.3, maxR: 2.4, minSpeed: 22, maxSpeed: 38, blur: 0.3, opacity: [0.4, 0.7] },
-  { count: 0.00004, minR: 2.4, maxR: 4, minSpeed: 36, maxSpeed: 58, blur: 1, opacity: [0.55, 0.9] },
+  { count: 0.00009, minR: 0.6, maxR: 1.3, minSpeed: 10, maxSpeed: 22, blur: 0, opacity: [0.25, 0.5], maxCount: 90 },
+  { count: 0.00007, minR: 1.3, maxR: 2.4, minSpeed: 22, maxSpeed: 38, blur: 1, opacity: [0.4, 0.7], maxCount: 65 },
+  { count: 0.00004, minR: 2.4, maxR: 4, minSpeed: 36, maxSpeed: 58, blur: 2, opacity: [0.55, 0.9], maxCount: 40 },
 ]
 
 function rand(min, max) {
   return min + Math.random() * (max - min)
 }
 
+// Pre-rendered soft-edged sprite per layer — baking the blur in once avoids
+// an expensive ctx.filter pass on every particle, every frame.
+function makeSprite(layer) {
+  const pad = layer.blur * 3
+  const size = Math.ceil((layer.maxR + pad) * 2)
+  const sprite = document.createElement('canvas')
+  sprite.width = size
+  sprite.height = size
+  const sctx = sprite.getContext('2d')
+  const cx = size / 2
+  const cy = size / 2
+  if (layer.blur > 0) {
+    const gradient = sctx.createRadialGradient(cx, cy, 0, cx, cy, layer.maxR + pad)
+    gradient.addColorStop(0, 'rgba(255,255,255,1)')
+    gradient.addColorStop(Math.max(0, layer.maxR / (layer.maxR + pad)), 'rgba(255,255,255,1)')
+    gradient.addColorStop(1, 'rgba(255,255,255,0)')
+    sctx.fillStyle = gradient
+  } else {
+    sctx.fillStyle = '#ffffff'
+  }
+  sctx.beginPath()
+  sctx.arc(cx, cy, layer.maxR + pad, 0, Math.PI * 2)
+  sctx.fill()
+  return { canvas: sprite, size }
+}
+
 function makeFlake(layer, width, height, seedY) {
   return {
     x: rand(0, width),
     y: seedY ? rand(0, height) : -rand(0, 20),
-    r: rand(layer.minR, layer.maxR),
+    scale: rand(layer.minR, layer.maxR) / layer.maxR,
     speed: rand(layer.minSpeed, layer.maxSpeed),
     drift: rand(-14, 14),
     wobble: rand(0, Math.PI * 2),
     wobbleSpeed: rand(0.3, 0.9),
     opacity: rand(layer.opacity[0], layer.opacity[1]),
-    rotation: rand(0, Math.PI * 2),
-    rotationSpeed: rand(-0.6, 0.6),
-    blur: layer.blur,
+    layer,
   }
 }
 
@@ -36,31 +60,41 @@ export default function ChristmasSnowfall() {
     const canvas = canvasRef.current
     const ctx = canvas.getContext('2d')
     const isMobile = window.innerWidth < 768
-    const densityScale = isMobile ? 0.5 : 1
+    const densityScale = isMobile ? 0.45 : 1
+    const sprites = LAYERS.map(makeSprite)
 
     let width = window.innerWidth
     let height = window.innerHeight
-    let dpr = Math.min(window.devicePixelRatio || 1, 2)
+    let dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.5)
     let flakes = []
     let rafId = null
     let lastTime = performance.now()
     let running = true
+    let resizeTimer = null
+
+    function buildFlakes() {
+      const area = width * height
+      flakes = LAYERS.flatMap((layer, i) => {
+        const n = Math.min(layer.maxCount, Math.max(6, Math.round(area * layer.count * densityScale)))
+        return Array.from({ length: n }, () => ({ ...makeFlake(layer, width, height, true), spriteIndex: i }))
+      })
+    }
 
     function resize() {
       width = window.innerWidth
       height = window.innerHeight
-      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.5)
       canvas.width = width * dpr
       canvas.height = height * dpr
       canvas.style.width = `${width}px`
       canvas.style.height = `${height}px`
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      buildFlakes()
+    }
 
-      const area = width * height
-      flakes = LAYERS.flatMap((layer) => {
-        const n = Math.max(6, Math.round(area * layer.count * densityScale))
-        return Array.from({ length: n }, () => makeFlake(layer, width, height, true))
-      })
+    function debouncedResize() {
+      clearTimeout(resizeTimer)
+      resizeTimer = setTimeout(resize, 150)
     }
 
     function tick(now) {
@@ -74,28 +108,19 @@ export default function ChristmasSnowfall() {
         f.y += f.speed * dt
         f.wobble += f.wobbleSpeed * dt
         f.x += (f.drift + Math.sin(f.wobble) * 10) * dt
-        f.rotation += f.rotationSpeed * dt
 
-        if (f.y > height + 10) {
-          Object.assign(f, makeFlake(
-            { minR: f.r, maxR: f.r, minSpeed: f.speed, maxSpeed: f.speed, opacity: [f.opacity, f.opacity], blur: f.blur },
-            width, height, false,
-          ))
+        if (f.y > height + 20) {
+          Object.assign(f, makeFlake(f.layer, width, height, false), { spriteIndex: f.spriteIndex })
         }
-        if (f.x > width + 10) f.x = -10
-        if (f.x < -10) f.x = width + 10
+        if (f.x > width + 20) f.x = -20
+        if (f.x < -20) f.x = width + 20
 
-        ctx.save()
-        ctx.translate(f.x, f.y)
-        ctx.rotate(f.rotation)
+        const sprite = sprites[f.spriteIndex]
+        const drawSize = sprite.size * f.scale
         ctx.globalAlpha = f.opacity
-        ctx.filter = f.blur ? `blur(${f.blur}px)` : 'none'
-        ctx.fillStyle = '#ffffff'
-        ctx.beginPath()
-        ctx.arc(0, 0, f.r, 0, Math.PI * 2)
-        ctx.fill()
-        ctx.restore()
+        ctx.drawImage(sprite.canvas, f.x - drawSize / 2, f.y - drawSize / 2, drawSize, drawSize)
       }
+      ctx.globalAlpha = 1
 
       rafId = requestAnimationFrame(tick)
     }
@@ -123,12 +148,13 @@ export default function ChristmasSnowfall() {
     resize()
     start()
 
-    window.addEventListener('resize', resize)
+    window.addEventListener('resize', debouncedResize)
     document.addEventListener('visibilitychange', handleVisibility)
 
     return () => {
       stop()
-      window.removeEventListener('resize', resize)
+      clearTimeout(resizeTimer)
+      window.removeEventListener('resize', debouncedResize)
       document.removeEventListener('visibilitychange', handleVisibility)
     }
   }, [])
