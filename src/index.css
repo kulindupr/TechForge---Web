@@ -62,8 +62,8 @@ body {
 }
 
 /* 3D button look: beveled highlight/shadow, press-down on click */
-a[class*="bg-[#FFC300]"],
-button[class*="bg-[#FFC300]"] {
+a[class~="bg-[#FFC300]"],
+button[class~="bg-[#FFC300]"] {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.5),
     inset 0 -2px 2px rgba(0, 0, 0, 0.18),
@@ -71,8 +71,8 @@ button[class*="bg-[#FFC300]"] {
     0 6px 10px rgba(0, 0, 0, 0.35);
   transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
 }
-a[class*="bg-[#FFC300]"]:hover,
-button[class*="bg-[#FFC300]"]:hover {
+a[class~="bg-[#FFC300]"]:hover,
+button[class~="bg-[#FFC300]"]:hover {
   transform: translateY(-1px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.55),
@@ -80,8 +80,8 @@ button[class*="bg-[#FFC300]"]:hover {
     0 4px 0 #b38600,
     0 8px 14px rgba(0, 0, 0, 0.4);
 }
-a[class*="bg-[#FFC300]"]:active,
-button[class*="bg-[#FFC300]"]:active {
+a[class~="bg-[#FFC300]"]:active,
+button[class~="bg-[#FFC300]"]:active {
   transform: translateY(2px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.4),
@@ -110,4 +110,61 @@ button[class*="bg-[#FFC300]"]:active {
     inset 0 1px 0 rgba(255, 255, 255, 0.06),
     0 1px 0 rgba(0, 0, 0, 0.4),
     0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Snow accumulation: organic fluffy caps on prominent buttons and selected
+   horizontal separators. Pure vector (no raster tiles), static per element
+   so the pattern is stable and never redraws on re-render/scroll. */
+a[class~="bg-[#FFC300]"],
+button[class~="bg-[#FFC300]"],
+.btn-outline {
+  position: relative;
+  overflow: visible;
+}
+
+a[class~="bg-[#FFC300]"]::before,
+button[class~="bg-[#FFC300]"]::before,
+.btn-outline::before {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: -4px;
+  right: -4px;
+  height: 26px;
+  pointer-events: none;
+  z-index: 11;
+  background-repeat: repeat-x, repeat-x;
+  background-position: left -1px, left 1px;
+  background-size: 70px 26px, 70px 26px;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 34'%3E%3Cpath d='M0,18 Q10,4 20,12 Q30,0 40,11 Q50,6 58,16 Q68,2 78,10 Q90,5 100,14 Q110,7 120,18 L120,18 L0,18 Z' fill='white'/%3E%3Cpath d='M36,16 Q38,24 37,32 Q35,25 34,16 Z' fill='white'/%3E%3Cpath d='M82,13 Q84,19 83,25 Q81,20 80,13 Z' fill='white'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 34'%3E%3Cpath d='M0,20 Q10,6 20,14 Q30,2 40,13 Q50,8 58,18 Q68,4 78,12 Q90,7 100,16 Q110,9 120,20 L120,20 L0,20 Z' fill='rgb(190,205,225)'/%3E%3C/svg%3E");
+}
+
+/* Divider snow: two deterministic variants, sparser than button caps, for
+   selected horizontal section borders — not applied to every border-t. */
+.snow-line-a,
+.snow-line-b {
+  position: relative;
+}
+.snow-line-a::before,
+.snow-line-b::before {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: 0;
+  right: 0;
+  height: 20px;
+  pointer-events: none;
+  z-index: 1;
+  background-repeat: repeat-x;
+  background-position: left top;
+}
+.snow-line-a::before {
+  background-size: 160px 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 20'%3E%3Cpath d='M0,10 Q20,10 30,10 Q40,2 50,9 Q70,10 90,10 Q100,3 112,9 Q130,10 160,10 L160,10 L0,10 Z' fill='white'/%3E%3Cpath d='M45,9 Q47,14 46,18 Q44,15 43,9 Z' fill='white'/%3E%3C/svg%3E");
+}
+.snow-line-b::before {
+  background-size: 160px 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 20'%3E%3Cpath d='M0,10 Q15,4 25,9 Q45,10 60,10 Q75,1 88,9 Q110,10 130,10 Q140,5 150,9 Q155,10 160,10 L160,10 L0,10 Z' fill='white'/%3E%3Cpath d='M20,9 Q22,14 21,18 Q19,15 18,9 Z' fill='white'/%3E%3Cpath d='M140,8 Q142,12 141,15 Q139,13 138,8 Z' fill='white'/%3E%3C/svg%3E");
 }
