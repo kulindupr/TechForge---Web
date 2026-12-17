@@ -14,77 +14,53 @@ function seededRandom(seed) {
   }
 }
 
-// Seeded value-noise field (lattice + bilinear + smoothstep, summed over a
-// few octaves) used as a height map for the snow's surface bumps.
-function makeFbm(seed) {
-  const rand = seededRandom(seed)
-  const size = 32
-  const lattice = new Float32Array(size * size)
-  for (let i = 0; i < lattice.length; i++) lattice[i] = rand()
-  const at = (xi, yi) => lattice[(((yi % size) + size) % size) * size + (((xi % size) + size) % size)]
-  const smooth = (t) => t * t * (3 - 2 * t)
-  function noise2D(x, y) {
-    const xi = Math.floor(x), yi = Math.floor(y)
-    const tx = smooth(x - xi), ty = smooth(y - yi)
-    const a = at(xi, yi) + (at(xi + 1, yi) - at(xi, yi)) * tx
-    const b = at(xi, yi + 1) + (at(xi + 1, yi + 1) - at(xi, yi + 1)) * tx
-    return a + (b - a) * ty
-  }
-  return (x, y, freq) => {
-    let total = 0, amp = 0.55, f = freq
-    for (let o = 0; o < 4; o++) {
-      total += noise2D(x * f, y * f) * amp
-      amp *= 0.52
-      f *= 2.15
-    }
-    return total
-  }
-}
-
-// Builds the mound + drip silhouette as an SVG path, in local pixel space
-// with the flat mound baseline at y = moundH — the caller places that line
-// flush against the button's own top edge.
+// Flat vector "clip-art" snow cap: a few big rounded dome lobes across the
+// top, with pointed icicles hanging in some of the valleys between them —
+// one continuous outline, flat bottom at y = moundH so the caller can place
+// that line flush against the button's own top edge.
 function buildOutline(width, height, rand) {
-  const overhang = Math.min(12, Math.round(height * 0.28))
-  const moundH = Math.round(height * 0.5) + 6
-  const dripMax = Math.round(height * 0.55) + 12
+  const overhang = Math.min(10, Math.round(height * 0.22))
+  const moundH = Math.round(height * 0.55) + 8
+  const icicleMax = Math.round(height * 0.65) + 10
   const w = Math.round(width + overhang * 2)
-  const totalH = moundH + dripMax
+  const totalH = moundH + icicleMax
   const baseline = moundH
 
-  const humpCount = Math.max(2, Math.round(w / 38))
-  const step = w / humpCount
+  const domeCount = Math.max(2, Math.round(w / 70))
+  const segment = w / domeCount
+
   let d = `M0,${baseline}`
-  for (let i = 0; i < humpCount; i++) {
-    const x0 = step * i
-    const peakX = x0 + step * 0.5
-    const peakY = baseline - (6 + rand() * (moundH - 8))
-    const endX = i === humpCount - 1 ? w : x0 + step
-    const endY = i === humpCount - 1 ? baseline : baseline - rand() * 4
-    d += ` Q${peakX},${peakY} ${endX},${endY}`
-  }
-  d += ` L${w},${baseline} Z`
+  let cursorX = 0
+  for (let i = 0; i < domeCount; i++) {
+    const x0 = cursorX
+    const x1 = i === domeCount - 1 ? w : x0 + segment
+    const segW = x1 - x0
+    const rx = segW / 2
+    const ry = moundH * (0.55 + rand() * 0.35)
+    d += ` A${rx},${ry} 0 0,1 ${x1},${baseline}`
+    cursorX = x1
 
-  const dripCount = Math.max(1, Math.round(w / 95))
-  const drips = []
-  for (let i = 0; i < dripCount; i++) {
-    const cx = w * ((i + 0.5) / dripCount) + (rand() - 0.5) * step * 0.5
-    const len = dripMax * (0.5 + rand() * 0.4)
-    const neckH = len * 0.6
-    const r = 4 + rand() * 2.5
-    drips.push({ cx, neckTop: baseline - 2, neckH, bulbCy: baseline - 2 + neckH + r - 2, r })
+    if (i < domeCount - 1 && rand() > 0.15) {
+      const dropLen = icicleMax * (0.35 + rand() * 0.55)
+      const halfW = 4 + rand() * 3
+      d += ` L${x1 - halfW},${baseline + 2}`
+      d += ` Q${x1 - halfW * 0.4},${baseline + dropLen * 0.85} ${x1},${baseline + dropLen}`
+      d += ` Q${x1 + halfW * 0.4},${baseline + dropLen * 0.85} ${x1 + halfW},${baseline + 2}`
+      d += ` L${x1},${baseline}`
+    }
   }
+  d += ' Z'
 
-  return { d, w, totalH, moundH, overhang, baseline, drips }
+  return { d, w, totalH, moundH, overhang, baseline }
 }
 
-// Renders the realistic snow texture: a noise height-field lit from the
-// upper-left (Lambertian + specular), clipped to the mound/drip silhouette,
-// plus a soft contact shadow where it rests on the button.
+// Renders the flat clip-art snow sticker: white→pale-blue two-tone fill,
+// a bold dark outline stroke, and a soft blurred contact shadow where it
+// rests on the button — matching classic "Christmas button" sticker art.
 function renderCapCanvas(width, height, seed) {
   const rand = seededRandom(seed || 'button')
   const outline = buildOutline(width, height, rand)
-  const { w, totalH, drips, baseline } = outline
+  const { w, totalH, baseline } = outline
   const dpr = Math.min(window.devicePixelRatio || 1, 2)
 
   const canvas = document.createElement('canvas')
@@ -93,89 +69,27 @@ function renderCapCanvas(width, height, seed) {
   const ctx = canvas.getContext('2d')
   ctx.scale(dpr, dpr)
 
-  // Soft contact shadow first, underneath everything.
   ctx.save()
   ctx.filter = 'blur(3px)'
-  ctx.fillStyle = 'rgba(0,0,0,0.3)'
+  ctx.fillStyle = 'rgba(0,0,0,0.32)'
   ctx.beginPath()
-  ctx.ellipse(w / 2, baseline + 1, w * 0.52, 5, 0, 0, Math.PI * 2)
+  ctx.ellipse(w / 2, baseline + 2, w * 0.5, 5, 0, 0, Math.PI * 2)
   ctx.fill()
-  for (const dr of drips) {
-    ctx.beginPath()
-    ctx.ellipse(dr.cx, dr.bulbCy + dr.r * 0.7, dr.r * 0.9, dr.r * 0.4, 0, 0, Math.PI * 2)
-    ctx.fill()
-  }
   ctx.restore()
 
-  // Silhouette mask (mound path + drip rects/bulbs) at device resolution.
-  const maskCanvas = document.createElement('canvas')
-  maskCanvas.width = canvas.width
-  maskCanvas.height = canvas.height
-  const maskCtx = maskCanvas.getContext('2d')
-  maskCtx.scale(dpr, dpr)
-  maskCtx.fillStyle = '#000'
-  maskCtx.fill(new Path2D(outline.d))
-  for (const dr of drips) {
-    maskCtx.beginPath()
-    maskCtx.roundRect(dr.cx - 3, dr.neckTop, 6, dr.neckH, 3)
-    maskCtx.fill()
-    maskCtx.beginPath()
-    maskCtx.arc(dr.cx, dr.bulbCy, dr.r, 0, Math.PI * 2)
-    maskCtx.fill()
-  }
-  const maskData = maskCtx.getImageData(0, 0, canvas.width, canvas.height).data
+  const path = new Path2D(outline.d)
+  const gradient = ctx.createLinearGradient(0, 0, 0, totalH)
+  gradient.addColorStop(0, '#ffffff')
+  gradient.addColorStop(0.55, '#ffffff')
+  gradient.addColorStop(1, '#c9ddf0')
+  ctx.fillStyle = gradient
+  ctx.fill(path)
 
-  // Height field sampled once per device pixel, used for bump-mapped lighting.
-  const fbm = makeFbm(seed || 'button')
-  const dw = canvas.width, dh = canvas.height
-  const heights = new Float32Array(dw * dh)
-  const noiseFreq = 0.12
-  for (let y = 0; y < dh; y++) {
-    for (let x = 0; x < dw; x++) {
-      heights[y * dw + x] = fbm(x / dpr, y / dpr, noiseFreq)
-    }
-  }
-
-  const out = ctx.createImageData(dw, dh)
-  const lx = -0.55, ly = -0.65, lz = 0.65
-  const llen = Math.hypot(lx, ly, lz)
-  const Lx = lx / llen, Ly = ly / llen, Lz = lz / llen
-  for (let y = 0; y < dh; y++) {
-    for (let x = 0; x < dw; x++) {
-      const idx = y * dw + x
-      const a = maskData[idx * 4 + 3]
-      if (a < 8) continue
-      const hL = heights[y * dw + Math.max(0, x - 1)]
-      const hR = heights[y * dw + Math.min(dw - 1, x + 1)]
-      const hU = heights[Math.max(0, y - 1) * dw + x]
-      const hD = heights[Math.min(dh - 1, y + 1) * dw + x]
-      let nx = -(hR - hL) * 18
-      let ny = -(hD - hU) * 18
-      let nz = 1
-      const nlen = Math.hypot(nx, ny, nz)
-      nx /= nlen; ny /= nlen; nz /= nlen
-
-      const diffuse = Math.max(0, nx * Lx + ny * Ly + nz * Lz)
-      const hx = Lx, hy = Ly, hz = Lz + 1
-      const hlen = Math.hypot(hx, hy, hz)
-      const spec = Math.pow(Math.max(0, (nx * hx + ny * hy + nz * hz) / hlen), 28)
-
-      const shade = 0.58 + diffuse * 0.5
-      let r = 222 + shade * 24
-      let g = 228 + shade * 22
-      let b = 238 + shade * 16
-      r += spec * 180
-      g += spec * 170
-      b += spec * 140
-      r = Math.min(255, r); g = Math.min(255, g); b = Math.min(255, b)
-
-      out.data[idx * 4] = r
-      out.data[idx * 4 + 1] = g
-      out.data[idx * 4 + 2] = b
-      out.data[idx * 4 + 3] = a
-    }
-  }
-  ctx.putImageData(out, 0, 0)
+  const lineW = Math.max(1.5, Math.round(height * 0.055 * 10) / 10)
+  ctx.lineJoin = 'round'
+  ctx.lineWidth = lineW
+  ctx.strokeStyle = '#1c3754'
+  ctx.stroke(path)
 
   return { canvas, cssWidth: w, cssHeight: totalH, moundH: outline.moundH, overhang: outline.overhang }
 }
