@@ -148,7 +148,7 @@ export default function Navbar() {
         <div className="flex items-center justify-end gap-4">
           <Link
             to="/contact"
-            className="hidden flex-shrink-0 whitespace-nowrap rounded-full bg-[#FFC300] px-5 py-2.5 text-sm font-medium text-[#090a0c] transition-colors duration-200 hover:bg-[#FFD54D] lg:inline-flex lg:items-center lg:gap-1.5"
+            className="nav-cta-snow hidden flex-shrink-0 whitespace-nowrap rounded-full bg-[#FFC300] px-5 py-2.5 text-sm font-medium text-[#090a0c] transition-colors duration-200 hover:bg-[#FFD54D] lg:inline-flex lg:items-center lg:gap-1.5"
           >
             Let's Talk
             <span aria-hidden="true">→</span>
