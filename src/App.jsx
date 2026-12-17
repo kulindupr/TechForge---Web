@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ChristmasSnowfall from './components/ChristmasSnowfall'
+import ButtonSnowCaps from './components/ButtonSnowCaps'
 
 const Home = lazy(() => import('./pages/Home'))
 const Digital = lazy(() => import('./pages/Digital'))
@@ -34,6 +35,7 @@ function App() {
   return (
     <div className="relative min-h-screen bg-[#090a0c]">
       <ChristmasSnowfall />
+      <ButtonSnowCaps />
       <ScrollToTop />
       <Navbar />
       <Suspense fallback={null}>

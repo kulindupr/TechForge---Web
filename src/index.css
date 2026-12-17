@@ -112,32 +112,12 @@ button[class*="bg-[#FFC300]"]:active {
     0 2px 4px rgba(0, 0, 0, 0.25);
 }
 
-/* Snow cap on prominent buttons — classic "frozen" mound with rounded
-   drip-icicles, matching the reference art direction (smooth continuous
-   lumpy mound, not granular texture; drips narrow to a neck then bulge
-   into a round tip). One image stretched to each button's own width, so
-   it fits any button size without tiling seams. Static SVG: one paint,
-   never a per-frame cost. */
+/* Host for the JS-measured snow cap (ButtonSnowCaps.jsx) — needs a
+   positioning context and room for the overlay to render outside the
+   button's own box. */
 a[class~="bg-[#FFC300]"],
 button[class~="bg-[#FFC300]"],
 .btn-outline {
   position: relative;
   overflow: visible;
-}
-
-a[class~="bg-[#FFC300]"]::before,
-button[class~="bg-[#FFC300]"]::before,
-.btn-outline::before {
-  content: '';
-  position: absolute;
-  top: -20px;
-  left: -4px;
-  right: -4px;
-  height: 60px;
-  pointer-events: none;
-  z-index: 11;
-  background-repeat: no-repeat;
-  background-position: top;
-  background-size: 100% 60px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='white'/%3E%3Cstop offset='1' stop-color='%23e7eef7'/%3E%3C/linearGradient%3E%3CradialGradient id='s' cx='0.5' cy='0.5' r='0.5'%3E%3Cstop offset='0' stop-color='black' stop-opacity='0.25'/%3E%3Cstop offset='1' stop-color='black' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cfilter id='f' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='0.5'/%3E%3C/filter%3E%3C/defs%3E%3Cellipse cx='150' cy='27' rx='150' ry='8' fill='url(%23s)'/%3E%3Cg filter='url(%23f)'%3E%3Cpath d='M0,26 Q20,8 45,20 Q70,4 95,18 Q125,2 155,16 Q185,4 215,18 Q245,2 270,16 Q290,8 300,22 L300,26 L0,26 Z' fill='url(%23g)'/%3E%3Crect x='72' y='26' width='6' height='12' rx='3' fill='url(%23g)'/%3E%3Ccircle cx='75' cy='43' r='6.5' fill='url(%23g)'/%3E%3Crect x='162' y='26' width='6' height='17' rx='3' fill='url(%23g)'/%3E%3Ccircle cx='165' cy='51' r='7' fill='url(%23g)'/%3E%3Crect x='242' y='26' width='6' height='13' rx='3' fill='url(%23g)'/%3E%3Ccircle cx='245' cy='45' r='6.5' fill='url(%23g)'/%3E%3C/g%3E%3C/svg%3E");
 }
