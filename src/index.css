@@ -111,13 +111,3 @@ button[class*="bg-[#FFC300]"]:active {
     0 1px 0 rgba(0, 0, 0, 0.4),
     0 2px 4px rgba(0, 0, 0, 0.25);
 }
-
-/* Host for the JS-measured snow cap (ButtonSnowCaps.jsx) — needs a
-   positioning context and room for the overlay to render outside the
-   button's own box. */
-a[class~="bg-[#FFC300]"],
-button[class~="bg-[#FFC300]"],
-.btn-outline {
-  position: relative;
-  overflow: visible;
-}
