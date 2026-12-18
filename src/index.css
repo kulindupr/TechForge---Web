@@ -129,16 +129,16 @@ button[class*="bg-[#FFC300]"]:active {
 .nav-cta-snow::before {
   content: '';
   position: absolute;
-  left: -23px;
-  right: -23px;
+  left: -17px;
+  right: -17px;
   top: -20px;
-  height: 65px;
+  height: 60px;
   pointer-events: none;
   z-index: 11;
   background-repeat: no-repeat;
   background-position: top left;
-  background-size: 161px 65px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='161' height='65' viewBox='-23 -20 161 65'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='0.35' stop-color='%23fbfdff'/%3E%3Cstop offset='0.7' stop-color='%23eaf1f8'/%3E%3Cstop offset='1' stop-color='%23c7d8ea'/%3E%3C/linearGradient%3E%3Cfilter id='soft' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='0.4'/%3E%3C/filter%3E%3Cfilter id='sh' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='2.5'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M-19,13 A20,20 0 0,1 0,0 Q16,-6 23,-11 Q30,-16 37,-10 Q44,-4 51,-8.5 Q58,-13 65,-8 Q72,-3 79,-9 Q86,-15 93,-10.5 Q100,-6 107.5,-3 L115,0 A20,20 0 0,1 134,13 Q124,20 115,18 L100,10 Q96,28 95.5,36 L94.5,36 Q94,28 90,10 Q80,14 70,9 L61,9 Q58,19 57.5,26 L56.5,26 Q56,19 51,9 Q40,13 30,8 L24.5,8 Q21,22 20.5,30 L19.5,30 Q19,22 15.5,8 Q8,12 -19,13 Z' fill='%238fa6c2' opacity='0.38' filter='url(%23sh)' transform='translate(0,3)'/%3E%3Cpath d='M-19,13 A20,20 0 0,1 0,0 Q16,-6 23,-11 Q30,-16 37,-10 Q44,-4 51,-8.5 Q58,-13 65,-8 Q72,-3 79,-9 Q86,-15 93,-10.5 Q100,-6 107.5,-3 L115,0 A20,20 0 0,1 134,13 Q124,20 115,18 L100,10 Q96,28 95.5,36 L94.5,36 Q94,28 90,10 Q80,14 70,9 L61,9 Q58,19 57.5,26 L56.5,26 Q56,19 51,9 Q40,13 30,8 L24.5,8 Q21,22 20.5,30 L19.5,30 Q19,22 15.5,8 Q8,12 -19,13 Z' fill='url(%23g)' stroke='rgba(150,170,195,0.4)' stroke-width='1' stroke-linejoin='round' filter='url(%23soft)'/%3E%3Cpath d='M97,13 L96,34' stroke='rgba(255,255,255,0.85)' stroke-width='1' fill='none'/%3E%3Cpath d='M58,12 L57.5,23' stroke='rgba(255,255,255,0.85)' stroke-width='1.2' fill='none'/%3E%3Cpath d='M22,11 L20.7,27' stroke='rgba(255,255,255,0.85)' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+  background-size: 149px 60px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='149' height='60' viewBox='-17 -20 149 60'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='0.35' stop-color='%23fbfdff'/%3E%3Cstop offset='0.7' stop-color='%23eaf1f8'/%3E%3Cstop offset='1' stop-color='%23c7d8ea'/%3E%3C/linearGradient%3E%3Cfilter id='soft' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='0.4'/%3E%3C/filter%3E%3Cfilter id='sh' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='2.5'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M-9,5 Q-13,1 -9,-3 Q0,-6 8,-6 Q16,-6 23,-11 Q30,-16 37,-10 Q44,-4 51,-8.5 Q58,-13 65,-8 Q72,-3 79,-9 Q86,-15 93,-10.5 Q100,-6 107.5,-6 Q115,-6 119,-3 Q124,-4 124,-2 Q128,2 124,6 Q124,8 118,9 L100,10 Q96,28 95.5,36 L94.5,36 Q94,28 90,10 Q80,14 70,9 L61,9 Q58,19 57.5,26 L56.5,26 Q56,19 51,9 Q40,13 30,8 L24.5,8 Q21,22 20.5,30 L19.5,30 Q19,22 15.5,8 Q8,12 -9,5 Z' fill='%238fa6c2' opacity='0.38' filter='url(%23sh)' transform='translate(0,3)'/%3E%3Cpath d='M-9,5 Q-13,1 -9,-3 Q0,-6 8,-6 Q16,-6 23,-11 Q30,-16 37,-10 Q44,-4 51,-8.5 Q58,-13 65,-8 Q72,-3 79,-9 Q86,-15 93,-10.5 Q100,-6 107.5,-6 Q115,-6 119,-3 Q124,-4 124,-2 Q128,2 124,6 Q124,8 118,9 L100,10 Q96,28 95.5,36 L94.5,36 Q94,28 90,10 Q80,14 70,9 L61,9 Q58,19 57.5,26 L56.5,26 Q56,19 51,9 Q40,13 30,8 L24.5,8 Q21,22 20.5,30 L19.5,30 Q19,22 15.5,8 Q8,12 -9,5 Z' fill='url(%23g)' stroke='rgba(150,170,195,0.4)' stroke-width='1' stroke-linejoin='round' filter='url(%23soft)'/%3E%3Cpath d='M97,13 L96,34' stroke='rgba(255,255,255,0.85)' stroke-width='1' fill='none'/%3E%3Cpath d='M58,12 L57.5,23' stroke='rgba(255,255,255,0.85)' stroke-width='1.2' fill='none'/%3E%3Cpath d='M22,11 L20.7,27' stroke='rgba(255,255,255,0.85)' stroke-width='1' fill='none'/%3E%3C/svg%3E");
 }
 
 @media (prefers-reduced-motion: no-preference) {
