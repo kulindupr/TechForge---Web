@@ -113,12 +113,14 @@ button[class*="bg-[#FFC300]"]:active {
 }
 
 /* Snow cap on the navbar "Let's Talk" CTA only — ONE continuous organic
-   silhouette (a single path, drawn twice: once blurred/offset as a
-   blue-grey ground shadow, once as the snow itself). No circles, ellipses
-   or separate decorative shapes anywhere: both the fluffy top edge and
-   the icicles hanging off the bottom edge are part of the same outline.
-   Overflows both side edges of the button on purpose. Stretched to the
-   button's own width via background-size: 100% (not tiled). */
+   silhouette, drawn at true 1:1 pixel scale (fixed background-size, no
+   percentage stretch) so nothing distorts. The left/right ends are real
+   circular arcs sharing the exact same center as the button's own
+   rounded-full corners (same cx/cy, radius = button radius + snow
+   thickness), so the snow wraps the pill end as a concentric shell
+   instead of an arbitrary bulge. Icicles get a thin glassy highlight
+   line for extra realism. Calibrated to this button's own ~115x40 box
+   (radius 20); recheck the arc math here if that box changes notably. */
 .nav-cta-snow {
   position: relative;
   overflow: visible;
@@ -127,16 +129,16 @@ button[class*="bg-[#FFC300]"]:active {
 .nav-cta-snow::before {
   content: '';
   position: absolute;
-  left: -14px;
-  right: -14px;
-  top: -26px;
-  height: 64px;
+  left: -23px;
+  right: -23px;
+  top: -20px;
+  height: 65px;
   pointer-events: none;
   z-index: 11;
   background-repeat: no-repeat;
   background-position: top left;
-  background-size: 100% 64px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='64' viewBox='-24 0 210 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='0.35' stop-color='%23fbfdff'/%3E%3Cstop offset='0.7' stop-color='%23eaf1f8'/%3E%3Cstop offset='1' stop-color='%23c7d8ea'/%3E%3C/linearGradient%3E%3Cfilter id='soft' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='0.4'/%3E%3C/filter%3E%3Cfilter id='sh' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='2.5'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M-14,16 Q22,6 31,11.5 Q40,17 50,10.5 Q60,4 71,9 Q82,14 93,8.5 Q104,3 114,9.5 Q124,16 133,11 Q142,6 151,9 Q168,4 180,13 Q186,20 174,24 Q160,30 150,26 L146,26 Q142,42 141,50 L139,50 Q138,42 134,26 Q122,30 112,27 L107,27 Q102,46 101,59 L99,59 Q98,46 93,27 Q80,31 68,28 L61,28 Q58,40 57,48 L55,48 Q54,40 51,28 Q40,32 28,27 L24,27 Q20,42 19,53 L17,53 Q16,42 12,27 Q4,30 -10,24 Q-20,18 -14,16 Z' fill='%238fa6c2' opacity='0.38' filter='url(%23sh)' transform='translate(0,3)'/%3E%3Cpath d='M-14,16 Q22,6 31,11.5 Q40,17 50,10.5 Q60,4 71,9 Q82,14 93,8.5 Q104,3 114,9.5 Q124,16 133,11 Q142,6 151,9 Q168,4 180,13 Q186,20 174,24 Q160,30 150,26 L146,26 Q142,42 141,50 L139,50 Q138,42 134,26 Q122,30 112,27 L107,27 Q102,46 101,59 L99,59 Q98,46 93,27 Q80,31 68,28 L61,28 Q58,40 57,48 L55,48 Q54,40 51,28 Q40,32 28,27 L24,27 Q20,42 19,53 L17,53 Q16,42 12,27 Q4,30 -10,24 Q-20,18 -14,16 Z' fill='url(%23g)' stroke='rgba(150,170,195,0.4)' stroke-width='1' stroke-linejoin='round' filter='url(%23soft)'/%3E%3C/svg%3E");
+  background-size: 161px 65px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='161' height='65' viewBox='-23 -20 161 65'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='0.35' stop-color='%23fbfdff'/%3E%3Cstop offset='0.7' stop-color='%23eaf1f8'/%3E%3Cstop offset='1' stop-color='%23c7d8ea'/%3E%3C/linearGradient%3E%3Cfilter id='soft' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='0.4'/%3E%3C/filter%3E%3Cfilter id='sh' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='2.5'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M-19,13 A20,20 0 0,1 0,0 Q16,-6 23,-11 Q30,-16 37,-10 Q44,-4 51,-8.5 Q58,-13 65,-8 Q72,-3 79,-9 Q86,-15 93,-10.5 Q100,-6 107.5,-3 L115,0 A20,20 0 0,1 134,13 Q124,20 115,18 L100,10 Q96,28 95.5,36 L94.5,36 Q94,28 90,10 Q80,14 70,9 L61,9 Q58,19 57.5,26 L56.5,26 Q56,19 51,9 Q40,13 30,8 L24.5,8 Q21,22 20.5,30 L19.5,30 Q19,22 15.5,8 Q8,12 -19,13 Z' fill='%238fa6c2' opacity='0.38' filter='url(%23sh)' transform='translate(0,3)'/%3E%3Cpath d='M-19,13 A20,20 0 0,1 0,0 Q16,-6 23,-11 Q30,-16 37,-10 Q44,-4 51,-8.5 Q58,-13 65,-8 Q72,-3 79,-9 Q86,-15 93,-10.5 Q100,-6 107.5,-3 L115,0 A20,20 0 0,1 134,13 Q124,20 115,18 L100,10 Q96,28 95.5,36 L94.5,36 Q94,28 90,10 Q80,14 70,9 L61,9 Q58,19 57.5,26 L56.5,26 Q56,19 51,9 Q40,13 30,8 L24.5,8 Q21,22 20.5,30 L19.5,30 Q19,22 15.5,8 Q8,12 -19,13 Z' fill='url(%23g)' stroke='rgba(150,170,195,0.4)' stroke-width='1' stroke-linejoin='round' filter='url(%23soft)'/%3E%3Cpath d='M97,13 L96,34' stroke='rgba(255,255,255,0.85)' stroke-width='1' fill='none'/%3E%3Cpath d='M58,12 L57.5,23' stroke='rgba(255,255,255,0.85)' stroke-width='1.2' fill='none'/%3E%3Cpath d='M22,11 L20.7,27' stroke='rgba(255,255,255,0.85)' stroke-width='1' fill='none'/%3E%3C/svg%3E");
 }
 
 @media (prefers-reduced-motion: no-preference) {
