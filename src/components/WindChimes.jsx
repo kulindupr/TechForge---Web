@@ -17,7 +17,7 @@ export default function WindChimes() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed right-2 top-20 z-40 h-28 w-28 sm:right-6 sm:h-36 sm:w-36"
+      className="pointer-events-none fixed right-2 top-20 z-40 h-36 w-36 sm:right-6 sm:h-44 sm:w-44"
     >
       <DotLottieReact
         src="/animations/christmas-wind-chimes.lottie"
